@@ -1,6 +1,13 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## [v2.1.0] - 2026-09-17
+
+## Updated
+
+- Updated Amissl to version 6
+- Updated vbcc,vasm and vlink to the latest versions
+
 ## [v2.0.0] - 2026-09-11
 
 ## Changed
