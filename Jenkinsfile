@@ -8,6 +8,31 @@ pipeline {
 		stage('build') {
 			when { buildingTag() }
 			stages {
+				stage('build-base-image') {
+					matrix {
+						axes {
+							axis {
+								name 'ARCH'
+								values 'amd64', 'arm64'
+							}
+						}
+						agent { label "agent-${ARCH}" }
+						stages {
+							stage('build') {
+								steps {
+									sh """
+										cd base
+										docker buildx build \
+											--no-cache \
+											--provenance=false \
+											-t ${DOCKERHUB_REPO}:latest-base \
+											-f Dockerfile .
+									"""
+								}
+							}
+						}
+					}
+				}
 				stage('build-images') {
 					environment {
 						TAG_VERSION = "${TAG_NAME.replace('v', '')}"

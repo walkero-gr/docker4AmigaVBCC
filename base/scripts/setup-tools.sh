@@ -1,9 +1,9 @@
 #!/usr/bin/bash
 
 Update nodejs repository
-echo -e "${CCPINK}${CCBOLD}\n---> Add nodejs v24 repository ${CCEND}"
+echo -e "${CCPINK}${CCBOLD}\n---> Add nodejs v26 repository ${CCEND}"
     cd /tmp && \
-        curl --retry 5 --retry-delay 2 --retry-connrefused -sL https://deb.nodesource.com/setup_24.x -o nodesource_setup.sh && \
+        curl --retry 5 --retry-delay 2 --retry-connrefused -sL https://deb.nodesource.com/setup_26.x -o nodesource_setup.sh && \
         chmod +x nodesource_setup.sh && \
         ./nodesource_setup.sh && \
         rm -f nodesource_setup.sh
@@ -31,6 +31,7 @@ PACKAGES="\
   libpcre2-dev \
   libtool \
   make \
+  mc \
   nano \
   nodejs \
   pip \
@@ -72,10 +73,3 @@ echo -e "${CCPINK}${CCBOLD}\n---> Install FlexCat${CCEND}"
         cp ./FlexCat/Linux-i386/flexcat /usr/bin/ && \
         rm -rf /tmp/*;
 
-# Install vlink
-echo -e "${CCPINK}${CCBOLD}\n---> Install vlink ${CCEND}";
-	curl --retry 5 --retry-delay 2 --retry-connrefused -fsSL "http://phoenix.owl.de/tags/vlink0_18a.tar.gz" -o /tmp/vlink.tar.gz || exit $?; \
-    tar xvfz vlink.tar.gz; \
-    make -C vlink || exit $?; \
-    cp /tmp/vlink/vlink /opt/vbcc/bin || exit $?; \
-    rm -rf /tmp/*;

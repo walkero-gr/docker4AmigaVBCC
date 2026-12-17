@@ -3,7 +3,7 @@
 set -e
 
 echo -e "${CCPINK}${CCBOLD}\n---> Install AmiSSL ${CCEND}";
-  curl --retry 10 --retry-delay 5 --retry-connrefused -fsSL "https://github.com/jens-maus/amissl/releases/download/5.27/AmiSSL-5.27-SDK.lha" -o AmiSSL.lha && \
+  curl --retry 10 --retry-delay 5 --retry-connrefused -fsSL "https://aminet.net/util/libs/AmiSSL-v6-SDK.lha" -o AmiSSL.lha && \
     lha -xfq2 AmiSSL.lha && \
     cp ./AmiSSL/Developer/include/* ${NDK32_PATH}/Include_H/ -r && \
     cp ./AmiSSL/Developer/Autodocs/* ${NDK32_PATH}/Autodocs/ && \

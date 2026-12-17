@@ -6,7 +6,7 @@ SDK_PATH="/opt/sdk"
 NDK39_PATH="${SDK_PATH}/NDK_3.9"
 
 echo -e "${CCPINK}${CCBOLD}\n---> Install AmiSSL ${CCEND}";
-curl --retry 5 --retry-delay 2 --retry-connrefused -fsSL "https://github.com/jens-maus/amissl/releases/download/5.27/AmiSSL-5.27-SDK.lha" -o AmiSSL.lha || exit $? && \
+curl --retry 5 --retry-delay 2 --retry-connrefused -fsSL "https://aminet.net/util/libs/AmiSSL-v6-SDK.lha" -o AmiSSL.lha || exit $? && \
     lha -xfq2 AmiSSL.lha && \
     cp ./AmiSSL/Developer/include/* ${NDK39_PATH}/Include/include_h/ -r && \
     cp ./AmiSSL/Developer/Autodocs/* ${NDK39_PATH}/Documentation/Autodocs/ && \
